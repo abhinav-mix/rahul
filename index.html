@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Rahul Chaudhary Sir!</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fira+Code:wght@400;600&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --bg-dark: #05050a;
+            --bg-card: rgba(15, 15, 30, 0.75);
+            --neon-cyan: #00f2fe;
+            --neon-magenta: #f35588;
+            --neon-purple: #a154f2;
+            --neon-green: #00ff87;
+            --gold: #ffd700;
+            --text-light: #f0f2f5;
+            --text-muted: #a0aec0;
+            --border-glow: rgba(0, 242, 254, 0.2);
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- BACKGROUND FLOATING MATH SYMBOLS --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* --- GLOBAL WRAPPERS --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- STAGE 1: MATH CHALLENGE LOCK SCREEN --- */
+        #stage-1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 650px;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .lock-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 
+                        0 0 40px rgba(0, 242, 254, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lock-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-magenta));
+        }
+
+        .portal-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff 30%, var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .portal-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            text-align: left;
+        }
+
+        .quiz-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-item:focus-within {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 242, 254, 0.02);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+        }
+
+        .quiz-question {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--neon-cyan);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-question span.q-num {
+            background: rgba(0, 242, 254, 0.15);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .quiz-input-wrapper {
+            position: relative;
+        }
+
+        .quiz-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .quiz-input:focus {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 10px rgba(161, 84, 242, 0.2);
+        }
+
+        /* Submit Button Styling */
+        .btn-unlock {
+            margin-top: 35px;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: #000;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-unlock:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.6), 0 0 15px rgba(161, 84, 242, 0.4);
+            color: #fff;
+        }
+
+        .btn-unlock:active {
+            transform: translateY(-1px);
+        }
+
+        .error-message {
+            color: var(--neon-magenta);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            min-height: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-align: center;
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+
+        /* --- STAGE 2: THE GRAND REVEAL (UNLOCKED SCREEN) --- */
+        #stage-2 {
+            display: none;
+            opacity: 0;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            transition: opacity 1.5s ease;
+        }
+
+        /* Massive Neon Banner */
+        .neon-banner {
+            text-align: center;
+            margin-bottom: 40px;
+            perspective: 1000px;
+        }
+
+        .neon-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--neon-cyan));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGradient 6s linear infinite, neonPulse 2.5s ease-in-out infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        .neon-subtitle {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes textGradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes neonPulse {
+            from {
+                filter: drop-shadow(0 0 2px rgba(0, 242, 254, 0.4))
+                        drop-shadow(0 0 8px rgba(0, 242, 254, 0.3));
+            }
+            to {
+                filter: drop-shadow(0 0 5px rgba(243, 85, 136, 0.6))
+                        drop-shadow(0 0 15px rgba(243, 85, 136, 0.4))
+                        drop-shadow(0 0 30px rgba(243, 85, 136, 0.2));
+            }
+        }
+
+        /* Interactive Showcase Grid */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1050px;
+            align-items: start;
+        }
+
+        @media (min-width: 850px) {
+            .showcase-grid {
+                grid-template-columns: 1.1fr 0.9fr;
+            }
+        }
+
+        /* Polaroid Gallery Grid (Chalkboard Style) */
+        .gallery-section {
+            grid-column: 1 / -1;
+            background-color: #0d1a10; /* Dark green classroom chalkboard */
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 80%);
+            background-size: 24px 24px, 100% 100%;
+            border: 10px solid #5c3a21; /* Wooden chalkboard frame */
+            border-radius: 12px;
+            padding: 35px 30px;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.8), 0 15px 35px rgba(0,0,0,0.6);
+            margin-top: 25px;
+            position: relative;
+        }
+
+        .gallery-title {
+            font-family: 'Caveat', cursive;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 0 2px rgba(255, 255, 255, 0.6), 0 0 8px rgba(255, 255, 255, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 25px;
+            width: 100%;
+            padding-top: 10px;
+        }
+
+        .polaroid {
+            background: #ffffff;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            transform: rotate(var(--r-deg, 0deg));
+        }
+
+        /* Scotch Tape Effect */
+        .polaroid::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 55px;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border-left: 1px dashed rgba(255,255,255,0.4);
+            border-right: 1px dashed rgba(255,255,255,0.4);
+            z-index: 10;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.08) rotate(0deg) translateY(-10px) !important;
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.4);
+            z-index: 20;
+        }
+
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background-color: #fcfcfc;
+            border: 1px solid #eee;
+        }
+
+        .polaroid-caption {
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: #1a1a2e;
+            text-align: center;
+            margin-top: 8px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 4, 8, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 85%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.3);
+            object-fit: contain;
+            border: 4px solid rgba(255,255,255,0.05);
+        }
+
+        .lightbox-caption {
+            font-family: var(--font-mono);
+            color: var(--neon-cyan);
+            margin-top: 20px;
+            font-size: 1.1rem;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            padding: 0 15px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -45px;
+            right: 0;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--neon-magenta);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 2rem;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(0, 242, 254, 0.2);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .lightbox-prev { left: -80px; }
+        .lightbox-next { right: -80px; }
+
+        @media (max-width: 850px) {
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
+            .lightbox-nav { width: 45px; height: 45px; font-size: 1.5rem; }
+        }
+
+        /* Glassmorphic Wishes Card */
+        .wishes-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            background: rgba(161, 84, 242, 0.2);
+            color: var(--neon-purple);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(161, 84, 242, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .wishes-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .wishes-text p {
+            margin-bottom: 15px;
+        }
+
+        .math-quote {
+            font-family: var(--font-mono);
+            font-style: italic;
+            border-left: 3px solid var(--neon-magenta);
+            padding-left: 15px;
+            margin: 20px 0;
+            color: var(--text-muted);
+        }
+
+        .card-footer {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--neon-cyan);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Birthday Cake Component */
+        .cake-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            text-align: center;
+            height: 100%;
+            justify-content: center;
+        }
+
+        .cake-title {
+            font-family: var(--font-display);
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .cake-instructions {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* CSS Cake Drawing */
+        .cake-container {
+            position: relative;
+            width: 250px;
+            height: 230px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .cake-plate {
+            width: 280px;
+            height: 15px;
+            background: #cbd5e1;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 10px rgba(255,255,255,0.2);
+            z-index: 2;
+        }
+
+        .cake-tier {
+            position: absolute;
+            border-radius: 12px 12px 0 0;
+            box-shadow: inset 0 6px 10px rgba(255,255,255,0.1), 0 5px 10px rgba(0,0,0,0.3);
+        }
+
+        .tier-bottom {
+            width: 220px;
+            height: 80px;
+            background: linear-gradient(135deg, #4a2c2a, #2b1817);
+            bottom: 15px;
+            z-index: 3;
+            border-bottom: 5px solid #1c0f0e;
+        }
+
+        .tier-top {
+            width: 160px;
+            height: 65px;
+            background: linear-gradient(135deg, #78350f, #451a03);
+            bottom: 95px;
+            z-index: 4;
+            border-bottom: 5px solid #291001;
+        }
+
+        /* Frosting drips */
+        .frosting-drip {
+            position: absolute;
+            background: var(--neon-magenta);
+            height: 15px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .drip-1 { width: 30px; left: 10px; height: 18px; }
+        .drip-2 { width: 40px; left: 50px; height: 25px; }
+        .drip-3 { width: 25px; left: 100px; height: 22px; }
+        .drip-4 { width: 35px; left: 135px; height: 16px; }
+        .drip-5 { width: 30px; left: 180px; height: 20px; }
+
+        .drip-top-1 { width: 25px; left: 10px; height: 15px; }
+        .drip-top-2 { width: 35px; left: 45px; height: 22px; }
+        .drip-top-3 { width: 25px; left: 90px; height: 18px; }
+        .drip-top-4 { width: 30px; left: 120px; height: 14px; }
+
+        /* Candles */
+        .candles-row {
+            position: absolute;
+            width: 140px;
+            height: 45px;
+            bottom: 155px;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5px;
+        }
+
+        .candle {
+            width: 8px;
+            height: 45px;
+            background: linear-gradient(to right, var(--neon-cyan), #fff, var(--neon-cyan));
+            border-radius: 3px 3px 0 0;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .candle:hover {
+            transform: scaleY(1.1);
+        }
+
+        .wick {
+            width: 2px;
+            height: 8px;
+            background: #333;
+            position: absolute;
+            top: -8px;
+            left: 3px;
+        }
+
+        /* Flame animation */
+        .flame {
+            width: 12px;
+            height: 24px;
+            background: radial-gradient(ellipse at bottom, var(--gold) 20%, #f97316 50%, transparent 90%);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -30px;
+            left: -2px;
+            animation: flicker 0.15s ease-in-out infinite alternate;
+            box-shadow: 0 0 10px rgba(255,215,0,0.8), 0 0 20px rgba(249,115,22,0.6);
+            transform-origin: center bottom;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.1) rotate(1.4deg); }
+        }
+
+        /* Blow out state */
+        .candle.blown .flame {
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
+        }
+
+        /* Smoke puff */
+        .smoke {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            top: -25px;
+            left: 2px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .candle.blown .smoke {
+            animation: riseSmoke 1s ease-out forwards;
+        }
+
+        @keyframes riseSmoke {
+            0% { transform: translateY(0) scale(1); opacity: 0.6; }
+            50% { transform: translateY(-15px) translateX(-5px) scale(2.5); opacity: 0.3; filter: blur(1px); }
+            100% { transform: translateY(-30px) translateX(5px) scale(4); opacity: 0; filter: blur(2px); }
+        }
+
+        /* Music Controls Overlay */
+        .music-control-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(15, 15, 30, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .music-btn {
+            background: var(--neon-purple);
+            border: none;
+            color: #000;
+            font-weight: bold;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+
+        .music-status {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .lock-card {
+                padding: 25px 15px;
+            }
+            .portal-title {
+                font-size: 1.4rem;
+            }
+            .neon-title {
+                font-size: 2rem;
+            }
+            .wishes-card {
+                padding: 20px;
+            }
+            .carousel-viewport {
+                width: 220px;
+                height: 220px;
+            }
+            .cake-container {
+                transform: scale(0.85);
+            }
+        }
+
+        /* --- TEACHER'S REPORT CARD --- */
+        .report-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            margin-top: 25px;
+            width: 100%;
+        }
+
+        .report-title {
+            font-family: var(--font-display);
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .report-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: var(--font-mono);
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .report-table th, .report-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .report-table th {
+            color: var(--neon-cyan);
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .report-table td {
+            color: var(--text-light);
+        }
+
+        .grade-a {
+            color: var(--neon-green) !important;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 135, 0.3);
+        }
+
+        .report-verdict {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+            font-family: var(--font-display);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .verdict-text {
+            color: var(--neon-purple);
+            text-shadow: 0 0 10px rgba(161, 84, 242, 0.4);
+        }
+
+        /* --- CHALKBOARD SCRATCHPAD --- */
+        .scratchpad-container {
+            background: #112215; /* Dark chalkboard green */
+            border: 6px solid #5c3a21; /* Wooden border */
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.8), 0 10px 20px rgba(0,0,0,0.4);
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .scratchpad-title {
+            font-family: 'Caveat', cursive;
+            color: #fff;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            text-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .scratchpad-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        #chalk-canvas {
+            background: transparent;
+            border: 1px dashed rgba(255,255,255,0.15);
+            border-radius: 4px;
+            cursor: crosshair;
+            width: 100%;
+            height: 160px;
+            touch-action: none; /* Disable scrolling when drawing */
+        }
+
+        .btn-clear-chalk {
+            margin-top: 12px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            padding: 6px 18px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            transition: all 0.3s;
+        }
+
+        .btn-clear-chalk:hover {
+            background: var(--neon-magenta);
+            color: #000;
+            box-shadow: 0 0 12px var(--neon-magenta);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas for Floating background symbols & Confetti/Math Rain -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Main Responsive Container -->
+    <div class="container">
+
+        <!-- ================= STAGE 1: LOCK SCREEN ================= -->
+        <div id="stage-1">
+            <div class="lock-card" id="lock-card">
+                <h1 class="portal-title">Rahul Sir's Birthday Lock: Solve to Unlock Your Gift!</h1>
+                <p class="portal-subtitle">Prove your credentials by solving these math problems to unlock your Birthday Surprise!</p>
+
+                <div class="quiz-container">
+                    <!-- Question 1 -->
+                    <div class="quiz-item">
+                        <label class="quiz-question">
+                            <span class="q-num">Q1</span>
+                            Solve for \(x\): \(2x + 10 = 30\)
+                        </label>
+                        <div class="quiz-input-wrapper">
+                            <input type="number" id="ans-1" class="quiz-input" placeholder="Enter value of x" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="quiz-item">
+                        <label class="quiz-question">
+                            <span class="q-num">Q2</span>
+                            What is the square root of 144? (\(\sqrt{144}\))
+                        </label>
+                        <div class="quiz-input-wrapper">
+                            <input type="number" id="ans-2" class="quiz-input" placeholder="Enter the square root" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="quiz-item">
+                        <label class="quiz-question">
+                            <span class="q-num">Q3</span>
+                            Evaluate: \(3 \times (4 + 6)\)
+                        </label>
+                        <div class="quiz-input-wrapper">
+                            <input type="number" id="ans-3" class="quiz-input" placeholder="Evaluate the expression" required autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="error-message" id="error-msg"></div>
+
+                <button class="btn-unlock" onclick="verifyAnswers()">
+                    Unlock Birthday Wishes
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= STAGE 2: THE GRAND REVEAL ================= -->
+        <div id="stage-2">
+            <!-- Neon Header -->
+            <header class="neon-banner">
+                <h1 class="neon-title">Happy Birthday<br>Rahul Chaudhary Sir!</h1>
+                <p class="neon-subtitle">1st July • Master of Mathematics</p>
+            </header>            <!-- Main Unlocked Layout -->
+            <div class="showcase-grid">
+                
+                <!-- Glassmorphic Wishes Card -->
+                <section class="wishes-card">
+                    <div>
+                        <span class="card-tag">L.H.S = R.H.S Proven</span>
+                        <div class="wishes-text">
+                            <p><strong>Dear Rahul Sir,</strong></p>
+                            <p>You don't just teach us how to solve complex algebraic equations; you teach us how to decode the challenging variables of life. Under your guidance, even the most daunting mathematical proofs become beautiful patterns of logic.</p>
+                            <div class="math-quote">
+                                "Education is like an exponential function: under your mentorship, our potential increases towards infinity."
+                            </div>
+                            <p>On this special occasion, we wish that your happiness multiplies, your stress divides to absolute zero, and your health remains an unbreakable constant!</p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span>Respectfully Yours,</span>
+                        <span style="color: var(--neon-magenta); font-family: var(--font-mono);">ABHINAV</span>
+                    </div>
+                </section>
+
+                <!-- Academic Performance Report Card -->
+                <section class="report-card">
+                    <h3 class="report-title">📊 Mentor Performance Report</h3>
+                    <p class="report-subtitle">Student Evaluation of Rahul Sir</p>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Value / Grade</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Inspiration Quotient</td>
+                                <td class="grade-a">A++</td>
+                                <td>Multiplies our potential daily</td>
+                            </tr>
+                            <tr>
+                                <td>Patience Constant</td>
+                                <td class="grade-a">\(\infty\)</td>
+                                <td>Solves even the silliest doubts</td>
+                            </tr>
+                            <tr>
+                                <td>Concept Clarity</td>
+                                <td class="grade-a">100%</td>
+                                <td>Converts complex theorems into simple logic</td>
+                            </tr>
+                            <tr>
+                                <td>Classroom Energy</td>
+                                <td class="grade-a">\(\lim_{t \to \infty} E(t)\)</td>
+                                <td>Always at maximum value</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="report-verdict">
+                        <span>Final Verdict:</span>
+                        <span class="verdict-text">The Ultimate Math Mentor! 👑</span>
+                    </div>
+                </section>
+
+                <!-- Virtual Birthday Cake Section -->
+                <section class="cake-section">
+                    <h2 class="cake-title">Blow Out the Math Candles!</h2>
+                    <p class="cake-instructions">Click on each candle to make a wish and blow it out.</p>
+
+                    <div class="cake-container">
+                        <!-- Top Tier Candles -->
+                        <div class="candles-row">
+                            <div class="candle" onclick="blowCandle(this)">
+                                <div class="flame"></div>
+                                <div class="wick"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle" onclick="blowCandle(this)">
+                                <div class="flame"></div>
+                                <div class="wick"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle" onclick="blowCandle(this)">
+                                <div class="flame"></div>
+                                <div class="wick"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle" onclick="blowCandle(this)">
+                                <div class="flame"></div>
+                                <div class="wick"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle" onclick="blowCandle(this)">
+                                <div class="flame"></div>
+                                <div class="wick"></div>
+                                class="smoke"></div>
+                            </div>
+                        </div>
+
+                        <!-- Top Tier -->
+                        <div class="cake-tier tier-top">
+                            <div class="frosting-drip drip-top-1"></div>
+                            <div class="frosting-drip drip-top-2"></div>
+                            <div class="frosting-drip drip-top-3"></div>
+                            <div class="frosting-drip drip-top-4"></div>
+                        </div>
+
+                        <!-- Bottom Tier -->
+                        <div class="cake-tier tier-bottom">
+                            <div class="frosting-drip drip-1"></div>
+                            <div class="frosting-drip drip-2"></div>
+                            <div class="frosting-drip drip-3"></div>
+                            <div class="frosting-drip drip-4"></div>
+                            <div class="frosting-drip drip-5"></div>
+                        </div>
+
+                        <!-- Base Plate -->
+                        <div class="cake-plate"></div>
+                    </div>
+                </section>
+
+                <!-- Virtual Chalkboard Scratchpad -->
+                <section class="scratchpad-container">
+                    <h3 class="scratchpad-title">✏️ Sir's Chalkboard Scratchpad</h3>
+                    <p class="scratchpad-desc">Scribble a formula or write a note in white chalk!</p>
+                    <canvas id="chalk-canvas"></canvas>
+                    <button class="btn-clear-chalk" onclick="clearChalkboard()">Clear Board</button>
+                </section>
+
+                <!-- Memory Lane Photo Gallery Grid -->
+                <section class="gallery-section">
+                    <h2 class="gallery-title">📸 Memory Lane: Special Moments</h2>
+                    <div class="gallery-grid" id="gallery-grid"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Control Panel -->
+    <div class="music-control-panel" id="music-panel" style="display: none;">
+        <button class="music-btn" onclick="toggleMusic()">🔊</button>
+        <span class="music-status" id="music-status">BGM: Paused</span>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-nav lightbox-prev" onclick="prevLightbox()">◀</button>
+        <div class="lightbox-content">
+            <img class="lightbox-img" id="lightbox-img" src="" alt="Enlarged view">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+        <button class="lightbox-nav lightbox-next" onclick="nextLightbox()">▶</button>
+    </div>
+
+    <!-- MathJax for rendering equations cleanly -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+
+    <script>
+        /* ================= BACKGROUND GRAPHICS ENGINE ================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        let warpActive = false;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // Math Symbols & Constants for Background
+        const symbols = [
+            'π', '∑', '√', '∞', '∫', 'dy/dx', 'lim', 'log', 'sin', 'cos', 'tan', 'θ', 'λ', 'Δ',
+            'x²+y²=r²', 'f(x)', 'e=mc²', 'G_{μν}', 'A=πr²', '∇×B', 'ℵ', '∅', '∈', '∀', '∃'
+        ];
+
+        class Particle {
+            constructor(isConfetti = false) {
+                this.isConfetti = isConfetti;
+                this.reset();
+            }
+
+            reset(warp = false) {
+                this.x = Math.random() * width;
+                this.y = this.isConfetti ? -20 : Math.random() * height;
+                this.vy = this.isConfetti ? (Math.random() * 3 + 2) : (Math.random() * 0.5 + 0.2);
+                this.vx = (Math.random() * 2 - 1) * (this.isConfetti ? 1.5 : 0.2);
+                this.text = symbols[Math.floor(Math.random() * symbols.length)];
+                this.size = Math.random() * 14 + (this.isConfetti ? 10 : 12);
+                this.opacity = this.isConfetti ? 1 : Math.random() * 0.4 + 0.1;
+                this.color = this.getRandomColor();
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() * 2 - 1) * 0.02;
+
+                if (warp && !this.isConfetti) {
+                    this.x = width / 2;
+                    this.y = height / 2;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 6 + 3;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.size = Math.random() * 6 + 6;
+                    this.opacity = 0;
+                }
+            }
+
+            getRandomColor() {
+                const colors = ['#00f2fe', '#f35588', '#a154f2', '#00ff87', '#ffd700'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                if (warpActive && !this.isConfetti) {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vx *= 1.06;
+                    this.vy *= 1.06;
+                    this.size *= 1.02;
+                    if (this.opacity < 1) this.opacity += 0.06;
+
+                    if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
+                        this.reset(true);
+                    }
+                } else {
+                    this.y += this.vy;
+                    this.x += this.vx;
+                    this.rotation += this.rotationSpeed;
+
+                    if (this.isConfetti) {
+                        this.opacity -= 0.003;
+                        if (this.y > height || this.opacity <= 0) {
+                            this.reset();
+                        }
+                    } else {
+                        if (this.y > height) {
+                            this.y = -20;
+                            this.x = Math.random() * width;
+                        }
+                    }
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.font = `${this.size}px 'Fira Code', monospace`;
+                ctx.shadowBlur = this.isConfetti ? 10 : 0;
+                ctx.shadowColor = this.color;
+                ctx.fillText(this.text, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        const backgroundParticles = Array.from({ length: 50 }, () => new Particle(false));
+        const confettiParticles = [];
+        let rainConfetti = false;
+
+        function startConfettiExplosion() {
+            rainConfetti = true;
+            for (let i = 0; i < 80; i++) {
+                confettiParticles.push(new Particle(true));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw floating math symbols
+            backgroundParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Draw confetti symbols if triggered
+            if (rainConfetti) {
+                confettiParticles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+            }
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+
+        /* ================= STAGE 1: PORTAL LOCK SYSTEM ================= */
+        function verifyAnswers() {
+            const ans1 = document.getElementById('ans-1').value.trim();
+            const ans2 = document.getElementById('ans-2').value.trim();
+            const ans3 = document.getElementById('ans-3').value.trim();
+
+            const isAns1Correct = ans1 === "10";
+            const isAns2Correct = ans2 === "12";
+            const isAns3Correct = ans3 === "30";
+
+            const errorMsg = document.getElementById('error-msg');
+            const card = document.getElementById('lock-card');
+
+            if (isAns1Correct && isAns2Correct && isAns3Correct) {
+                // Play Success Chime & transition
+                playSuccessChime();
+                transitionToStage2();
+            } else {
+                // Highlight incorrect inputs and shake card
+                card.classList.add('shake');
+                setTimeout(() => card.classList.remove('shake'), 500);
+
+                errorMsg.style.opacity = 1;
+                errorMsg.innerText = "Theorem Unproven! Please check your equations, Sir.";
+                
+                // Audio warning sweep
+                playFailSound();
+            }
+        }
+
+        function transitionToStage2() {
+            const stage1 = document.getElementById('stage-1');
+            const stage2 = document.getElementById('stage-2');
+            const musicPanel = document.getElementById('music-panel');
+
+            // Trigger Sci-Fi Warp Speed Portal Effect
+            warpActive = true;
+            backgroundParticles.forEach(p => p.reset(true));
+
+            stage1.style.opacity = 0;
+            setTimeout(() => {
+                warpActive = false;
+                backgroundParticles.forEach(p => p.reset(false));
+
+                stage1.style.display = 'none';
+                
+                // Prepare Stage 2
+                stage2.style.display = 'flex';
+                musicPanel.style.display = 'flex';
+                
+                // Force layout reflow
+                stage2.offsetHeight;
+                
+                // Fade in Stage 2
+                stage2.style.opacity = 1;
+                
+                // Trigger celebratory visual effects
+                startConfettiExplosion();
+                
+                // Start background music loop
+                startMelody();
+
+                // Initialize the virtual chalkboard drawing canvas
+                initChalkboard();
+            }, 1800); // 1.8 seconds of warp speed portal!
+        }
+
+
+        /* ================= STAGE 2: GALLERY & LIGHTBOX LOGIC ================= */
+        const galleryData = [
+            { 
+                url: "https://i.ibb.co/SDXqxymf/IMG-20260630-WA0026.jpg", 
+                title: "ज्ञान का समीकरण 📐",
+                caption: "मुश्किल सवालों को भी आप पल में आसान बनाते हैं,<br>\(x\) और \(y\) की उलझन में भी रास्ता हमें दिखाते हैं,<br>आपकी दी हुई शिक्षा से जीवन की हर समीकरण सुलझ जाती है,<br>आप जैसे गुरु ही गणित को इतना प्यारा बनाते हैं!" 
+            },
+            { 
+                url: "https://i.ibb.co/Qj1mgN9L/IMG-20260630-WA0023.jpg", 
+                title: "शून्य और मार्गदर्शन 🧠",
+                caption: "जैसे शून्य (\(0\)) के बिना कोई संख्या पूरी नहीं होती,<br>वैसे ही आपके मार्गदर्शन के बिना कोई मंजिल जरूरी नहीं होती।<br>आप सिर्फ गणित के फॉर्मूले नहीं,<br>हमें zindagi जीने का सही तरीका भी सिखाते हैं।" 
+            },
+            { 
+                url: "https://i.ibb.co/MjDL8Nf/IMG-20260630-WA0024.jpg", 
+                title: "ट्रिग्नोमेट्री और यादें 📈",
+                caption: "आपके पढ़ाने का अंदाज सबसे कमाल है,<br>आपके हर सवाल का जवाब हमारे पास बेमिसाल है।<br>आप करते हैं बातें ट्रिग्नोमेट्री (Trigonometry) की,<br>पर हमें आपकी क्लास का हर पल याद रहता है!" 
+            },
+            { 
+                url: "https://i.ibb.co/xt41PFKM/IMG-20260630-WA0021.jpg", 
+                title: "सकारात्मक ऊर्जा ⚡",
+                caption: "जिंदगी की मुश्किलों में आप \(\\sqrt{\\text{Positive}}\) पावर बन जाते हैं,<br>सारे डर हमारे दूर कर के हौसला बढ़ाते हैं।<br>आप जैसे गुरु की कृपा अगर हो साथ हमारे,<br>तो हम भी हर इम्तिहान में टॉप (Top) कर जाते हैं!" 
+            },
+            { 
+                url: "https://i.ibb.co/1fTRhSWb/IMG-20260630-WA0022.jpg", 
+                title: "अनंत ज्ञान ♾️",
+                caption: "हमारे ज्ञान की लिमिट (Limit) को आप इनफिनिटी (\(\\infty\)) तक ले जाते हैं,<br>हर कठिन थ्योरम (Theorem) को बड़ी सादगी से समझाते हैं।<br>शुक्रिया सर, जो आप हमारी जिंदगी में ज्ञान का प्रकाश फैलाते हैं!" 
+            },
+            { 
+                url: "https://i.ibb.co/qYrLDjpZ/IMG-20260630-WA0025.jpg", 
+                title: "सटीक समाधान ✏️",
+                caption: "गणित का हर पन्ना आपकी मुस्कान से खिल उठता है,<br>जब आप ब्लैकबोर्ड पर लिखते हैं तो हर डाउट मिट जाता है।<br>आप केवल हमारे टीचर नहीं, हमारे प्रेरणास्रोत हैं!" 
+            },
+            { 
+                url: "https://i.ibb.co/S77jSqkV/IMG-20260630-WA0020.jpg", 
+                title: "स्थिर सम्मान 🥧",
+                caption: "जैसे पाई (\(\\pi\)) की वैल्यू अनंत है पर हमेशा स्थिर रहती है,<br>वैसे ही हमारे दिल में आपके लिए इज़्ज़त हमेशा बनी रहती है।<br>हैप्पी बर्थडे सर!" 
+            },
+            { 
+                url: "https://i.ibb.co/0RNJhR37/IMG-20260630-WA0017.jpg", 
+                title: "कैलकुलस के जादूगर 🔍",
+                caption: "कैलकुलस (Calculus) की मुश्किल इंटीग्रेशन हो या डिफरेंशियल इक्वेशन,<br>आपकी एक मुस्कान से हल हो जाती है हर उलझन।<br>आप गणित के असली जादूगर हैं!" 
+            },
+            { 
+                url: "https://i.ibb.co/ym2FDw67/IMG-20260630-WA0018.jpg", 
+                title: "टेंजेंट ऑफ लाइफ 📐",
+                caption: "लाइफ के ग्राफ (Graph) में जब भी आता है कोई डाउन-टर्न,<br>आपकी गाइडेंस की टेंजेंट (Tangent) हमें फिर से ऊपर उठा देती है।<br>आप हमेशा हमारा मार्गदर्शन करते हैं!" 
+            },
+            { 
+                url: "https://i.ibb.co/WpHV9H95/IMG-20260630-WA0019.jpg", 
+                title: "प्रायिकता और भाग्य 🎲",
+                caption: "प्रायिकता (Probability) कहती है कि दुनिया में बहुत सारे विकल्प हैं,<br>लेकिन हमारा भाग्य (Probability) \(1\) था कि हमें आप जैसे बेहतरीन गणित गुरु मिले!" 
+            },
+            { 
+                url: "https://i.ibb.co/gMgH3Ssh/IMG-20260630-WA0015.jpg", 
+                title: "सटीक कोण 📐",
+                caption: "ज्यामिति (Geometry) के कोणों की तरह आपकी बातें हमेशा सटीक होती हैं,<br>आपकी डांट में भी हमारे भविष्य को संवारने की सीख होती है।" 
+            },
+            { 
+                url: "https://i.ibb.co/DX9qGZC/IMG-20260630-WA0016.jpg", 
+                title: "सेट थ्योरी ऑफ लाइफ 📊",
+                caption: "सैट थ्योरी (Set Theory) की तरह आपने हमें अच्छे विचारों के सबसेट में ढालना सिखाया,<br>जीवन के हर एलिमेंट को सही यूनियन और इंटरसेक्शन में लाना सिखाया!" 
+            },
+            { 
+                url: "https://i.ibb.co/m53kNxwK/IMG-20260313-WA0000.jpg", 
+                title: "गणित का जादू ✨",
+                caption: "मैथ्स का डर आपके आने से छूमंतर हो जाता है,<br>आपका सिखाया हर शॉर्टकट सीधे दिमाग में फिट हो जाता है।<br>आप सच में लाजवाब हैं सर!" 
+            },
+            { 
+                url: "https://i.ibb.co/j9sqW6XG/IMG-20260630-WA0014.jpg", 
+                title: "इतिहास और भविष्य 🏛️",
+                caption: "इतिहास गवाह है कि महान गणितज्ञों ने दुनिया बदली है,<br>और हमारे लिए हमारे इतिहास और भविष्य को बदलने वाले गणितज्ञ आप ही हैं, राहुल सर!" 
+            }
+        ];
+
+        let currentLightboxIndex = 0;
+
+        function initGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+            galleryData.forEach((item, index) => {
+                const polaroid = document.createElement('div');
+                polaroid.className = 'polaroid';
+                const rot = (Math.random() * 8 - 4).toFixed(1);
+                polaroid.style.setProperty('--r-deg', `${rot}deg`);
+                polaroid.onclick = () => openLightbox(index);
+
+                polaroid.innerHTML = `
+                    <img src="${item.url}" alt="${item.title}">
+                    <div class="polaroid-caption">${item.title}</div>
+                `;
+                grid.appendChild(polaroid);
+            });
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+
+            img.src = galleryData[index].url;
+            caption.innerHTML = galleryData[index].caption;
+            
+            lightbox.classList.add('active');
+
+            // Re-typeset MathJax to render LaTeX inside the lightbox caption
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([caption]);
+            }
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        function nextLightbox() {
+            openLightbox((currentLightboxIndex + 1) % galleryData.length);
+        }
+
+        function prevLightbox() {
+            openLightbox((currentLightboxIndex - 1 + galleryData.length) % galleryData.length);
+        }
+
+        // Add keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextLightbox();
+            if (e.key === 'ArrowLeft') prevLightbox();
+        });
+
+        // Initialize gallery rendering
+        initGallery();
+
+
+        /* ================= VIRTUAL CHALKBOARD SCRATCHPAD ================= */
+        let chalkCanvas = null;
+        let chalkCtx = null;
+        let isDrawingChalk = false;
+
+        function initChalkboard() {
+            chalkCanvas = document.getElementById('chalk-canvas');
+            if (!chalkCanvas) return;
+            chalkCtx = chalkCanvas.getContext('2d');
+            
+            // Adjust canvas dimensions to container size
+            chalkCanvas.width = chalkCanvas.offsetWidth;
+            chalkCanvas.height = chalkCanvas.offsetHeight;
+
+            // Chalk drawing style
+            chalkCtx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+            chalkCtx.lineWidth = 3;
+            chalkCtx.lineCap = 'round';
+            chalkCtx.lineJoin = 'round';
+            
+            // Add a subtle blur to mimic chalk texture
+            chalkCtx.shadowBlur = 1.2;
+            chalkCtx.shadowColor = 'rgba(255, 255, 255, 0.6)';
+
+            // Mouse Events
+            chalkCanvas.addEventListener('mousedown', startDrawing);
+            chalkCanvas.addEventListener('mousemove', draw);
+            chalkCanvas.addEventListener('mouseup', stopDrawing);
+            chalkCanvas.addEventListener('mouseout', stopDrawing);
+
+            // Touch Events (Mobile support)
+            chalkCanvas.addEventListener('touchstart', startDrawingTouch);
+            chalkCanvas.addEventListener('touchmove', drawTouch);
+            chalkCanvas.addEventListener('touchend', stopDrawing);
+        }
+
+        function startDrawing(e) {
+            isDrawingChalk = true;
+            chalkCtx.beginPath();
+            chalkCtx.moveTo(e.offsetX, e.offsetY);
+        }
+
+        function draw(e) {
+            if (!isDrawingChalk) return;
+            // Add slight random jitter for realistic chalk effect
+            const jitterX = (Math.random() - 0.5) * 0.4;
+            const jitterY = (Math.random() - 0.5) * 0.4;
+            chalkCtx.lineTo(e.offsetX + jitterX, e.offsetY + jitterY);
+            chalkCtx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawingChalk = false;
+        }
+
+        function startDrawingTouch(e) {
+            isDrawingChalk = true;
+            const rect = chalkCanvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            chalkCtx.beginPath();
+            chalkCtx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+            e.preventDefault();
+        }
+
+        function drawTouch(e) {
+            if (!isDrawingChalk) return;
+            const rect = chalkCanvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            const jitterX = (Math.random() - 0.5) * 0.4;
+            const jitterY = (Math.random() - 0.5) * 0.4;
+            chalkCtx.lineTo(touch.clientX - rect.left + jitterX, touch.clientY - rect.top + jitterY);
+            chalkCtx.stroke();
+            e.preventDefault();
+        }
+
+        function clearChalkboard() {
+            if (chalkCtx) {
+                chalkCtx.clearRect(0, 0, chalkCanvas.width, chalkCanvas.height);
+            }
+        }
+
+
+        /* ================= STAGE 2: INTERACTIVE CAKE ================= */
+        let blownCount = 0;
+        function blowCandle(candleEl) {
+            if (!candleEl.classList.contains('blown')) {
+                candleEl.classList.add('blown');
+                blownCount++;
+                playBlowSound();
+                
+                // Mini-burst of confetti when blowing out a candle
+                for(let i=0; i<15; i++) {
+                    confettiParticles.push(new Particle(true));
+                }
+
+                if (blownCount === 5) {
+                    // Trigger massive celebration
+                    setTimeout(() => {
+                        playFanfare(); // Celebratory brass fanfare sound!
+                        alert("🎉 All candles blown! Happy Birthday, Rahul Chaudhary Sir! May your wishes come true!");
+                        startConfettiExplosion();
+                    }, 500);
+                }
+            }
+        }
+
+
+        /* ================= WEB AUDIO API POLYPHONIC SYNTHESIZER ================= */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimeout = null;
+        let delayNode = null;
+
+        const melody = [
+            { note: 'C4', time: 0, dur: 0.75 },
+            { note: 'C4', time: 0.75, dur: 0.25 },
+            { note: 'D4', time: 1.0, dur: 1.0 },
+            { note: 'C4', time: 2.0, dur: 1.0 },
+            { note: 'F4', time: 3.0, dur: 1.0 },
+            { note: 'E4', time: 4.0, dur: 2.0 },
+
+            { note: 'C4', time: 6.0, dur: 0.75 },
+            { note: 'C4', time: 6.75, dur: 0.25 },
+            { note: 'D4', time: 7.0, dur: 1.0 },
+            { note: 'C4', time: 8.0, dur: 1.0 },
+            { note: 'G4', time: 9.0, dur: 1.0 },
+            { note: 'F4', time: 10.0, dur: 2.0 },
+
+            { note: 'C4', time: 12.0, dur: 0.75 },
+            { note: 'C4', time: 12.75, dur: 0.25 },
+            { note: 'C5', time: 13.0, dur: 1.0 },
+            { note: 'A4', time: 14.0, dur: 1.0 },
+            { note: 'F4', time: 15.0, dur: 1.0 },
+            { note: 'E4', time: 16.0, dur: 1.0 },
+            { note: 'D4', time: 17.0, dur: 2.0 },
+
+            { note: 'Bb4', time: 19.0, dur: 0.75 },
+            { note: 'Bb4', time: 19.75, dur: 0.25 },
+            { note: 'A4', time: 20.0, dur: 1.0 },
+            { note: 'F4', time: 21.0, dur: 1.0 },
+            { note: 'G4', time: 22.0, dur: 1.0 },
+            { note: 'F4', time: 23.0, dur: 2.0 }
+        ];
+
+        const chords = [
+            { notes: ['C3', 'E3', 'G3'], time: 0, dur: 3.0 },
+            { notes: ['G2', 'D3', 'G3'], time: 3.0, dur: 3.0 },
+            { notes: ['G2', 'D3', 'G3'], time: 6.0, dur: 3.0 },
+            { notes: ['C3', 'E3', 'G3'], time: 9.0, dur: 3.0 },
+            { notes: ['C3', 'E3', 'G3'], time: 12.0, dur: 2.0 },
+            { notes: ['F2', 'C3', 'F3'], time: 14.0, dur: 3.0 },
+            { notes: ['C3', 'E3', 'G3'], time: 19.0, dur: 1.0 },
+            { notes: ['G2', 'D3', 'G3'], time: 21.0, dur: 1.0 },
+            { notes: ['C3', 'E3', 'G3'], time: 22.0, dur: 3.0 }
+        ];
+
+        const noteFreqs = {
+            'G2': 98.00, 'C3': 130.81, 'D3': 146.83, 'E3': 164.81, 'F3': 174.61, 'G3': 196.00, 'A3': 220.00,
+            'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.00, 'A4': 440.00, 'Bb4': 466.16,
+            'C5': 523.25, 'F2': 87.31
+        };
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Create a feedback delay effect for rich music box echo
+                delayNode = audioCtx.createDelay();
+                delayNode.delayTime.value = 0.35; // 350ms delay
+                
+                const feedbackNode = audioCtx.createGain();
+                feedbackNode.gain.value = 0.35; // feedback volume
+                
+                delayNode.connect(feedbackNode);
+                feedbackNode.connect(delayNode);
+                
+                // Connect delay to output
+                delayNode.connect(audioCtx.destination);
+            }
+        }
+
+        function playSynthNote(freq, startTime, duration, volume, isTreble) {
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            // Timbre selection: Sine for base, triangle + overtone for chime
+            osc1.type = isTreble ? 'sine' : 'triangle';
+            osc1.frequency.setValueAtTime(freq, startTime);
+            
+            if (isTreble) {
+                // Harmonic overtone (1 octave higher)
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(freq * 2, startTime);
+                osc2.connect(gainNode);
+            }
+            
+            osc1.connect(gainNode);
+            
+            // ADSR Envelope (Fast attack, long bell-like decay)
+            gainNode.gain.setValueAtTime(0, startTime);
+            gainNode.gain.linearRampToValueAtTime(volume, startTime + 0.015);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+            
+            // Route to both dry output and delay effect
+            gainNode.connect(audioCtx.destination);
+            gainNode.connect(delayNode);
+            
+            osc1.start(startTime);
+            osc1.stop(startTime + duration);
+            
+            if (isTreble) {
+                osc2.start(startTime);
+                osc2.stop(startTime + duration);
+            }
+        }
+
+        function playMelodyLoop() {
+            if (!isMusicPlaying) return;
+            const now = audioCtx.currentTime;
+            const tempoFactor = 0.65; // Speed of the song
+            
+            // Schedule treble melody
+            melody.forEach(item => {
+                const freq = noteFreqs[item.note];
+                if (freq) {
+                    playSynthNote(freq, now + item.time * tempoFactor, item.dur * tempoFactor * 1.5, 0.15, true);
+                }
+            });
+            
+            // Schedule bass chords
+            chords.forEach(item => {
+                item.notes.forEach(note => {
+                    const freq = noteFreqs[note];
+                    if (freq) {
+                        playSynthNote(freq, now + item.time * tempoFactor, item.dur * tempoFactor * 1.2, 0.06, false);
+                    }
+                });
+            });
+            
+            // Loop after 26 beats
+            const totalDuration = 26 * tempoFactor;
+            melodyTimeout = setTimeout(playMelodyLoop, totalDuration * 1000);
+        }
+
+        // 1. Success Chime (Triumphant arpeggio)
+        function playSuccessChime() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50]; // C Major
+            notes.forEach((freq, index) => {
+                playSynthNote(freq, now + index * 0.08, 0.8, 0.12, true);
+            });
+        }
+
+        // 2. Fail Sound (Descending sad sweep)
+        function playFailSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(80, now + 0.4);
+
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.4);
+        }
+
+        // 3. Blow Candle Sound (Noise-based wind blow)
+        function playBlowSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const bufferSize = audioCtx.sampleRate * 0.25;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(1200, now);
+            filter.frequency.exponentialRampToValueAtTime(100, now + 0.25);
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.4, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            noise.start(now);
+            noise.stop(now + 0.25);
+        }
+
+        function startMelody() {
+            initAudio();
+            isMusicPlaying = true;
+            document.getElementById('music-status').innerText = "BGM: Playing";
+            document.querySelector('.music-btn').innerText = "⏸️";
+            playMelodyLoop();
+        }
+
+        function stopMelody() {
+            isMusicPlaying = false;
+            if (melodyTimeout) clearTimeout(melodyTimeout);
+            document.getElementById('music-status').innerText = "BGM: Paused";
+            document.querySelector('.music-btn').innerText = "🔊";
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                stopMelody();
+            } else {
+                startMelody();
+            }
+        }
+    </script>
+</body>
+</html>
